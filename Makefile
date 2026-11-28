@@ -1,36 +1,13 @@
-NAME		?=	sockets
-VERSION		?=	1.0.0
-ENV			?=	
-
-
-PACKAGES	=	
-
-TARGETS		=	ssl		\
-				ws2_32
-
-SRC			=	Address		\
-				Client		\
-				Runtime		\
-				Socket		\
-				tcp/Client	\
-				tls/Client	\
-				udp/Client
+ENV	?=	
 
 
 all: build
 
 configure:
-	@cmake							\
-		-B build 					\
-		-DNAME="$(NAME)"			\
-		-DVERSION="$(VERSION)"		\
-		-DENV="$(ENV)"				\
-		-DPACKAGES="$(PACKAGES)"	\
-		-DTARGETS="$(TARGETS)"		\
-		-DSRC="$(SRC)"
+	@cmake -S . -B build -DENV="$(ENV)"
 
 build: configure
-	@cmake --build build
+	@cmake --build build --parallel
 
 clean:
 	@rm -dfr build
