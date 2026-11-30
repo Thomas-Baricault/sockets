@@ -21,7 +21,7 @@ namespace tbaricault::sockets::tls
         return;
     }
 
-    Client::~Client()
+    Client::~Client() noexcept
     {
         if (this->_ssl)
         {
