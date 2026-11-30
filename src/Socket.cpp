@@ -31,7 +31,7 @@ namespace tbaricault::sockets
         return;
     }
 
-    Socket::~Socket()
+    Socket::~Socket() noexcept
     {
         this->close();
         return;
