@@ -2,12 +2,17 @@ set(NAME "sockets")
 set(VERSION "1.0.0")
 
 set(PACKAGES
+    OpenSSL
 )
 
 set(TARGETS
-    ssl
-    ws2_32
+    OpenSSL::SSL
+    OpenSSL::Crypto
 )
+
+if(WIN32)
+    list(APPEND TARGETS ws2_32)
+endif()
 
 set(SRC
     Address
