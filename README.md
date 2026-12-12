@@ -81,9 +81,15 @@ target_link_libraries(
 
 ### Environment
 
-If you have a custom C++ installation, you can build and install the library using `CMake` commands.
+If you have a custom C++ installation, you can specify where you want the library to be installed using the `INSTALL_PREFIX` variable.
 
 Example on Windows with MSYS2/MinGW64:
+
+```bash
+make install INSTALL_PREFIX="C:/msys64/mingw64"
+```
+
+You can also use the classic `CMake` method:
 
 ```bash
 cmake -S . -B build -DCMAKE_INSTALL_PREFIX="C:/msys64/mingw64"

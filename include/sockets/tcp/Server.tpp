@@ -22,11 +22,11 @@ namespace tbaricault::sockets::tcp
 
     template<typename T>
     Server<T>::Server(AddressFamily family)
-        : tbaricault::sockets::Server<T>({
+        : tbaricault::sockets::Server<T>(SocketInfos(
             family,
             SocketType::Stream,
             Protocol::TCP
-        })
+        ))
     {
         return;
     }
@@ -47,7 +47,7 @@ namespace tbaricault::sockets::tcp
         if (handle == Invalid)
             return false;
         this->_fds.push_back({handle, POLLIN, 0});
-        this->_clients.push_back(std::make_unique<T>(T{handle, storage}));
+        this->_clients.push_back(std::make_unique<T>(T(handle, storage)));
         return true;
     }
 

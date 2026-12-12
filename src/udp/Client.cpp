@@ -12,11 +12,11 @@ namespace tbaricault::sockets::udp
 {
 
     Client::Client(AddressFamily family) noexcept
-        : tbaricault::sockets::Client({
+        : tbaricault::sockets::Client(SocketInfos(
             family,
             SocketType::Datagram,
             Protocol::UDP
-        })
+        ))
     {
         return;
     }
