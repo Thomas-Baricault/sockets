@@ -27,20 +27,39 @@ namespace tbaricault::sockets
         return true;
     }
 
-    bool Client::send(const std::string& message) const noexcept
+    bool Client::send(const std::string& message, bool blocking) const noexcept
     {
+        (void)blocking;
         return ::send(
             this->_handle,
             message.c_str(),
             message.size(),
+#ifdef _WIN32
             0
+#else
+            blocking
+                ? 0
+                : MSG_DONTWAIT
+#endif
         ) >= 0;
     }
 
-    bool Client::receive(std::string& message) const
+    bool Client::receive(std::string& message, bool blocking) const
     {
+        (void)blocking;
         message.resize(this->_bufferSize);
-        int bytes = recv(this->_handle, message.data(), message.size(), 0);
+        int bytes = recv(
+            this->_handle,
+            message.data(),
+            message.size(),
+#ifdef _WIN32
+            0
+#else
+            blocking
+                ? 0
+                : MSG_DONTWAIT
+#endif
+        );
         if (bytes <= 0)
         {
 #ifdef _WIN32

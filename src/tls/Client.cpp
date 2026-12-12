@@ -71,12 +71,12 @@ namespace tbaricault::sockets::tls
         return true;
     }
 
-    bool Client::send(const std::string& message) const noexcept
+    bool Client::send(const std::string& message, bool) const noexcept
     {
         return SSL_write(this->_ssl, message.c_str(), message.size()) > 0;
     }
 
-    bool Client::receive(std::string& message) const noexcept
+    bool Client::receive(std::string& message, bool) const noexcept
     {
         message.resize(this->_bufferSize);
         int bytes = SSL_read(this->_ssl, message.data(), message.size());

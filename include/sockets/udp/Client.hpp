@@ -89,20 +89,22 @@ namespace tbaricault::sockets::udp
              * 
              * @param addr Address to send to
              * @param message Message to send
+             * @param blocking Whether the operation is blocking (only on Linux)
              * 
              * @return `true` on success, `false` otherwise
              */
-            virtual bool send(const Address& addr, const std::string& message) const noexcept;
+            virtual bool send(const Address& addr, const std::string& message, bool blocking = true) const noexcept;
 
             /**
              * @brief Receive a message
              * 
              * @param addr Remote address destination
              * @param message Message destination
+             * @param blocking Whether the operation is blocking (only on Linux)
              * 
              * @return `true` on success, `false` otherwise
              */
-            virtual bool receive(Address& addr, std::string& message) const;
+            virtual bool receive(Address& addr, std::string& message, bool blocking = true) const;
 
     };
 

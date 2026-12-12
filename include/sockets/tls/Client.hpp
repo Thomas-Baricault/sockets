@@ -106,19 +106,21 @@ namespace tbaricault::sockets::tls
              * @brief Sends a message
              * 
              * @param message Message to send
+             * @param blocking Whether the operation is blocking (no effect on SSL sockets)
              * 
              * @return `true` on success, `false` otherwise
              */
-            virtual bool send(const std::string& message) const noexcept override;
+            virtual bool send(const std::string& message, bool blocking = true) const noexcept override;
 
             /**
              * @brief Receive a message
              * 
              * @param message Message destination
+             * @param blocking Whether the operation is blocking (no effect on SSL sockets)
              * 
              * @return `true` on success, `false` otherwise
              */
-            virtual bool receive(std::string& message) const noexcept override;
+            virtual bool receive(std::string& message, bool blocking = true) const noexcept override;
 
 
             /**

@@ -45,7 +45,7 @@ namespace tbaricault::sockets::tls
                 if (SSL_is_init_finished(this->_clients.back().get()->_ssl))
                 {
                     std::string message;
-                    if (!this->_clients.at(i).get()->receive(message))
+                    if (!this->_clients.at(i).get()->receive(message, false))
                     {
                         this->_handleDisconnect(*this->_clients.at(i).get());
                         continue;

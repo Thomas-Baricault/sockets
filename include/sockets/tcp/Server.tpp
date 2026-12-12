@@ -71,7 +71,7 @@ namespace tbaricault::sockets::tcp
             if (fd.revents)
             {
                 std::string message;
-                if (!this->_clients.at(i).get()->receive(message))
+                if (!this->_clients.at(i).get()->receive(message, false))
                 {
                     this->_handleDisconnect(*this->_clients.at(i).get());
                     continue;

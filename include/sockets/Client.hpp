@@ -86,19 +86,21 @@ namespace tbaricault::sockets
              * @brief Sends a message
              * 
              * @param message Message to send
+             * @param blocking Whether the operation is blocking (only on Linux)
              * 
              * @return `true` on success, `false` otherwise
              */
-            virtual bool send(const std::string& message) const noexcept;
+            virtual bool send(const std::string& message, bool blocking = true) const noexcept;
 
             /**
              * @brief Receive a message
              * 
              * @param message Message destination
+             * @param blocking Whether the operation is blocking (only on Linux)
              * 
              * @return `true` on success, `false` otherwise
              */
-            virtual bool receive(std::string& message) const;
+            virtual bool receive(std::string& message, bool blocking = true) const;
 
     };
 

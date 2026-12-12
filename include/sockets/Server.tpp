@@ -53,7 +53,9 @@ namespace tbaricault::sockets
         {
             Client& client = *this->_clients.back().get();
             client.setBufferSize(this->_bufferSize);
+#ifdef _WIN32
             client.setBlocking(false);
+#endif
             this->_handleConnect(client);
         }
         return true;

@@ -61,7 +61,7 @@ namespace tbaricault::sockets::udp
     bool Server<T>::_accept()
     {
         Address addr;
-        if (!this->_interface.receive(addr, this->_message))
+        if (!this->_interface.receive(addr, this->_message, false))
             return false;
         for (auto& client : this->_clients)
         {

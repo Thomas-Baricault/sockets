@@ -27,28 +27,49 @@ namespace tbaricault::sockets::udp
         return tbaricault::sockets::Client::connect(addr);
     }
 
-    bool Client::send(const Address& addr, const std::string& message) const noexcept
+    bool Client::send(const Address& addr, const std::string& message, bool blocking) const noexcept
     {
+        (void)blocking;
         if (!addr || (this->_addr && addr != this->_addr))
             return false;
         return ::sendto(
             this->_handle,
             message.c_str(),
             message.size(),
+#ifdef _WIN32
             0,
+#else
+            blocking
+                ? 0
+                : MSG_DONTWAIT,
+#endif
             addr.data(),
             addr.size()
         ) >= 0;
     }
 
-    bool Client::receive(Address& addr, std::string& message) const
+    bool Client::receive(Address& addr, std::string& message, bool blocking) const
     {
+        (void)blocking;
         if (this->_addr && addr != this->_addr)
             return false;
         message.resize(this->_bufferSize);
         sockaddr_storage storage;
         socklen_t len = sizeof(storage);
-        int bytes = recvfrom(this->_handle, message.data(), message.size(), 0, reinterpret_cast<sockaddr*>(&storage), &len);
+        int bytes = recvfrom(
+            this->_handle,
+            message.data(),
+            message.size(),
+#ifdef _WIN32
+            0,
+#else
+            blocking
+                ? 0
+                : MSG_DONTWAIT,
+#endif
+            reinterpret_cast<sockaddr*>(&storage),
+            &len
+        );
         if (bytes <= 0)
         {
 #ifdef _WIN32
