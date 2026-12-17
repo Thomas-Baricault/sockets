@@ -22,11 +22,11 @@ namespace tbaricault::sockets::tcp
 
     template<typename T>
     Server<T>::Server(AddressFamily family)
-        : tbaricault::sockets::Server<T>(SocketInfos(
+        : tbaricault::sockets::Server<T>({
             family,
             SocketType::Stream,
             Protocol::TCP
-        ))
+        })
     {
         return;
     }
