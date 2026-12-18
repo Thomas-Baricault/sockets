@@ -90,6 +90,7 @@ namespace tbaricault::sockets
 #ifdef _WIN32
             closesocket(this->_handle);
 #else
+            shutdown(this->_handle, SHUT_WR);
             ::close(this->_handle);
 #endif
             this->_handle = Invalid;
