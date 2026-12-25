@@ -5,13 +5,13 @@ set(PACKAGES
     OpenSSL
 )
 
-set(TARGETS
+set(DEPENDENCIES
     OpenSSL::SSL
     OpenSSL::Crypto
 )
 
 if(WIN32)
-    list(APPEND TARGETS ws2_32)
+    list(APPEND DEPENDENCIES ws2_32)
 endif()
 
 set(SRC

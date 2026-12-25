@@ -1,8 +1,5 @@
-set(FILES "
-@FILES@
-")
+string(REGEX REPLACE "\n" ";" FILES "@FILES@")
 
-string(REGEX REPLACE "\n" ";" FILES "${FILES}")
 
 foreach(FILE ${FILES})
     if(EXISTS "${FILE}" OR IS_SYMLINK "${FILE}")
@@ -11,8 +8,10 @@ foreach(FILE ${FILES})
     endif()
 endforeach()
 
+
 foreach(FILE ${FILES})
     get_filename_component(DIR "${FILE}" DIRECTORY)
+
     while(NOT DIR STREQUAL "" AND NOT DIR STREQUAL "/")
         file(GLOB children "${DIR}/*")
 

@@ -12,7 +12,10 @@ build: configure
 clean:
 	@rm -dfr build
 
-re: clean build
+fclean: clean
+	@rm -dfr lib
+
+re: fclean build
 
 install: build
 	@cmake --install build
@@ -27,4 +30,4 @@ uninstall:
 reinstall: uninstall install
 
 
-.PHONY: all configure build clean re install uninstall reinstall
+.PHONY: all configure build clean fclean re install uninstall reinstall
