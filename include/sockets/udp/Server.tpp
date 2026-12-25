@@ -17,11 +17,11 @@ namespace tbaricault::sockets::udp
 
     template<typename T>
     Server<T>::Server(AddressFamily family)
-        : tbaricault::sockets::Server<T>(SocketInfos(
+        : tbaricault::sockets::Server<T>({
             family,
             SocketType::Datagram,
             Protocol::UDP
-        ))
+        })
         , _interface(this->_handle, {})
     {
         return;

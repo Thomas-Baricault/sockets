@@ -12,11 +12,11 @@ namespace tbaricault::sockets::tls
 {
 
     Client::Client(AddressFamily family) noexcept
-        : tbaricault::sockets::Client(SocketInfos(
+        : tbaricault::sockets::Client({
             family,
             SocketType::Stream,
             Protocol::TCP
-        ))
+        })
     {
         return;
     }
