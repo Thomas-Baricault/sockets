@@ -1,4 +1,5 @@
 if(EXISTS "build/install_manifest.txt")
+
     file(READ
         build/install_manifest.txt
         FILES
@@ -9,4 +10,5 @@ if(EXISTS "build/install_manifest.txt")
         uninstall.cmake
         @ONLY
     )
+
 endif()

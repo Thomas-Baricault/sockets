@@ -13,7 +13,7 @@ clean:
 	@rm -dfr build
 
 fclean: clean
-	@rm -dfr lib
+	@rm -dfr dist
 
 re: fclean build
 
@@ -25,7 +25,7 @@ uninstall:
 	@if [ -f uninstall.cmake ]; then	\
 		cmake -P uninstall.cmake;		\
 		rm -f uninstall.cmake;			\
-	fi
+	fi									\
 
 reinstall: uninstall install
 
